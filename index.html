@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>for you — pure code</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Newsreader:ital,opsz,wght@1,6..72,400;1,6..72,500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Hidden Audio (plays when entering ASCII Eyes slide) -->
+  <audio id="eyesAudio" src="assets/song.aac" preload="auto" loop></audio>
+
+  <!-- CURTAIN INTRO: TAP TO ENTER -->
+<div class="curtain" id="curtain">
+  <div class="curtain-frame" aria-hidden="true"></div>
+  <div class="curtain-orbs" aria-hidden="true">
+    <span></span><span></span><span></span><span></span>
+  </div>
+  <span class="curtain-tag">everyone else brings flowers.</span>
+  <p class="curtain-sub">when a web developer likes someone…</p>
+  <h1 class="curtain-title">It looks like <em>this.</em></h1>
+  <button type="button" class="enter-btn" id="enterBtn">Open it →</button>
+  <span class="curtain-hint">sound turns on at slide 02</span>
+</div>
+
+  <!-- TOP STORY PROGRESS BAR (5 SLIDES) -->
+  <div class="story-bars" id="storyBars" aria-hidden="true">
+    <div class="s-bar"><div class="s-fill"></div></div>
+    <div class="s-bar"><div class="s-fill"></div></div>
+    <div class="s-bar"><div class="s-fill"></div></div>
+    <div class="s-bar"><div class="s-fill"></div></div>
+    <div class="s-bar"><div class="s-fill"></div></div>
+  </div>
+
+  <!-- FLOATING SOUND TOGGLE (shows on ASCII Eyes slide & after) -->
+  <button type="button" class="audio-pill hidden" id="audioToggle" aria-label="Toggle music">
+    ♪ <span id="audioState">ON</span>
+  </button>
+
+  <!-- FULL-SCREEN STORY DECK -->
+  <main class="story-deck" id="storyDeck">
+
+    <!-- SLIDE 1: LOOPWELL BOUQUET SLIDER -->
+    <section class="slide hero active" id="hero" data-theme="dark">
+      <div class="hero-watermark" id="heroWatermark" aria-hidden="true">Roses</div>
+
+      <div class="hero-grid">
+        <div class="hero-left">
+          <span class="eyebrow" id="heroEyebrow">01 — <em>crochet roses</em></span>
+          <h1 class="wordmark" id="wordmark">FOR YOU</h1>
+          <p class="hero-sub">
+            made something simple, honest &amp; in pure code.<br />
+            <span class="italic-note">never wilts. always yours.</span>
+          </p>
+          <div class="bouquet-controls">
+            <button type="button" class="b-arrow" id="prevBouquet" aria-label="Previous bouquet">←</button>
+            <span class="b-count" id="slideCounter">01 / 05</span>
+            <button type="button" class="b-arrow" id="nextBouquet" aria-label="Next bouquet">→</button>
+          </div>
+        </div>
+
+        <div class="hero-center">
+          <svg class="ribbon-svg" viewBox="0 0 600 600" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path class="ribbon-path" d="M60 440 C 120 260, 260 110, 420 130 C 560 150, 560 360, 430 430 C 290 500, 110 410, 140 240 C 165 100, 340 40, 500 95" stroke="currentColor" stroke-width="2.5" stroke-opacity="0.5" stroke-linecap="round" />
+          </svg>
+          <img src="assets/roses.png" alt="Flower bouquet" class="bouquet-float" id="bouquetImg" />
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 2: ASCII EYES + SONG STARTS HERE -->
+    <section class="slide eyes-section" id="eyesSection">
+      <div class="slide-inner">
+        <span class="code-tag">♪ now playing — her eyes in pure code</span>
+        <div class="ascii-frame">
+          <canvas id="asciiCanvas" aria-label="ASCII art eyes made from her name"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 3: GYANOTSAV 2.0 FLIP CARD (WAX SEAL ENVELOPE) -->
+    <section class="slide memory-section" id="memorySection">
+      <div class="memory-grid">
+        <div class="flip-scene">
+          <div class="flip-card" id="noteFlipCard" role="button" tabindex="0" aria-label="Tap to open sticky note">
+            <div class="flip-face flip-front">
+              <span class="seal-tag">Gyanotsav 2.0</span>
+              <div class="wax-seal" aria-hidden="true"><span>B</span></div>
+              <p class="flip-prompt">Remember this day?<br /><em class="tap-pulse">tap to open</em></p>
+            </div>
+            <div class="flip-face flip-back">
+              <img src="assets/note.jpeg" alt="Bunny special sticky note" class="sticky-note-img" />
+              <div class="polaroid-caption">Gyanotsav 2.0 • Dec 2026</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="memory-copy">
+          <span class="code-tag">// Gyanotsav 2.0</span>
+          <h2>where it <em>started.</em></h2>
+          <p class="memory-text">
+            You wrote this after trying my shake…<br />
+            and somehow, I never threw it away.<br />
+            <span class="italic-note">Still owe you another “Bunny special”.</span>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 4: EDITORIAL LETTER CARD (WASHI TAPE + CLICK TO SKIP) -->
+    <section class="slide confession-section" id="confessionSection">
+      <article class="letter-card" id="letterCard" title="Tap to reveal all">
+        <div class="washi-tape" aria-hidden="true"></div>
+        <div class="letter-meta">
+          <span class="letter-num">04 — A NOTE</span>
+          <span class="letter-tag">honestly.</span>
+        </div>
+
+        <p class="letter-lead line-reveal">dekho, seedhi baat hai...</p>
+
+        <p class="letter-body">
+          <span class="line-reveal">website banayi kyunki <em class="letter-hl">tu achi lagi.</em></span>
+          <span class="line-reveal">zyada baat karne ka toh scene hai nahi...</span>
+          <span class="line-reveal">agar boyfriend hai toh koi baat nahi, agar nahi hai toh try karte hai,</span>
+          <span class="line-reveal">milte hai... thoda baat karte hai,</span>
+          <span class="line-reveal">jaante hai, phir aage dekh lenge kya scene hai.</span>
+        </p>
+
+        <div class="letter-foot line-reveal">
+          <span class="letter-line"></span>
+          <span class="letter-sign">— tried typing a normal text, deleted it 5 times</span>
+        </div>
+      </article>
+    </section>
+
+    <!-- SLIDE 5: GLASSMORPHISM REPLY CARD (AUTO-COPY INSTA DM) -->
+    <section class="slide reply-section" id="replySection">
+      <div class="glass-card">
+        <span class="code-tag">return response;</span>
+        <h2>toh... kya <em>scene</em> hai?</h2>
+        <p class="glass-sub">jo bhi lage, seedha bata dena.</p>
+
+        <div class="choice-row">
+          <button type="button" class="choice-btn" data-choice="Haa">Haa</button>
+          <button type="button" class="choice-btn" data-choice="Vicharva de">Vicharva de</button>
+          <button type="button" class="choice-btn" data-choice="Naa">Naa</button>
+        </div>
+
+        <div class="input-wrap">
+          <input
+            type="text"
+            id="replyInput"
+            placeholder="chaho toh kuch likh do... (optional)"
+            autocomplete="off"
+          />
+        </div>
+
+        <button type="button" class="send-btn" id="sendBtn">Send Response →</button>
+        <div class="result-msg" id="resultMsg"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- STORY NAVIGATION (BOTTOM BAR) -->
+  <nav class="story-nav" id="storyNav" aria-label="Story navigation">
+    <button type="button" class="nav-btn" id="storyPrev" disabled>← Back</button>
+    <span class="nav-label" id="storyLabel">01 / 05</span>
+    <button type="button" class="nav-btn primary" id="storyNext">Next →</button>
+  </nav>
+
+  <script src="script.js"></script>
+</body>
+</html>
