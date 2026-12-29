@@ -1060,3 +1060,22 @@ html, body {
   position: relative;
   z-index: 2;
 }
+
+/* =====================================================================
+   MOBILE CURTAIN FIX (360px - 480px)
+   ===================================================================== */
+.curtain {
+  padding: 24px 28px;
+  text-align: center;
+}
+
+.curtain-title {
+  font-size: clamp(2.8rem, 11vw, 7rem);
+  line-height: 1.08;
+}
+
+@media (max-width: 480px) {
+  .curtain-frame {
+    inset: 14px;
+  }
+}
