@@ -1079,3 +1079,61 @@ html, body {
     inset: 14px;
   }
 }
+
+/* =====================================================================
+   FINAL POLISH: NO-FLASH FLOWERS, WATERMARK FIT & KEYBOARD OVERLAP FIX
+   ===================================================================== */
+
+/* 1. Smooth bouquet transition (No tilt, no harsh flash) */
+.bouquet-float {
+  transition: opacity 0.38s ease, transform 0.38s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.bouquet-float.slide-out-left,
+.bouquet-float.slide-out-right,
+.bouquet-float.prep-in-right,
+.bouquet-float.prep-in-left {
+  opacity: 0;
+  transform: scale(0.95);
+}
+
+/* Softer background transition so screen never flashes */
+.hero {
+  transition: background 0.6s ease, color 0.45s ease, opacity 0.75s var(--ease), transform 0.75s var(--ease), visibility 0.75s;
+}
+
+/* 2. Mobile Watermark Fit (Never cuts off "Sunflowers" or "Bouquet") */
+@media (max-width: 860px) {
+  .hero-watermark {
+    font-size: clamp(3.2rem, 15vw, 6.2rem);
+    top: 52%;
+    max-width: 96vw;
+    overflow: hidden;
+    text-overflow: clip;
+  }
+
+  /* Slide 5 extra bottom padding so nav buttons never cover Send Response */
+  .reply-section {
+    padding: 58px 5vw 100px;
+    align-items: center;
+  }
+
+  .glass-card {
+    padding: 32px 22px;
+  }
+
+  .glass-card h2 {
+    font-size: clamp(2rem, 8vw, 2.6rem);
+  }
+}
+
+/* 3. Hide bottom story nav when typing (mobile keyboard open) */
+body.keyboard-open .story-nav {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(20px);
+}
+
+.story-nav {
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}

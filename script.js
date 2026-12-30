@@ -324,4 +324,12 @@ document.getElementById('sendBtn')?.addEventListener('click', () => {
       btn.textContent = 'Reply on Instagram →';
     }, 650);
   });
+
+  /* Hide bottom nav while typing in Slide 5 input */
+const replyInput = document.getElementById('replyInput');
+replyInput?.addEventListener('focus', () => document.body.classList.add('keyboard-open'));
+replyInput?.addEventListener('blur', () => {
+  setTimeout(() => document.body.classList.remove('keyboard-open'), 150);
+});
+
 });
